@@ -1,0 +1,42 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Event Schedule</title>
+  <link rel="stylesheet" href="{% static 'view_event.css' %}">
+</head>
+<body>
+  <div class="container">
+    <h2>Wedding Event Schedule</h2>
+    <table>
+      <tr>
+        <th>Title</th>
+        <th>Date_Time</th>
+        <th>Location</th>
+        <th>Vendor</th>
+      </tr>
+      {% for event in events %}
+      <tr>
+        <td>{{ event.title }}</td>
+        <td>{{ event.date_time }}</td>
+        <td>{{ event.location }}</td>
+        
+        <td>
+          {% if event.vendor_assigned %}
+            {{ event.vendor_assigned.name }}
+          {% else %}
+            Not assigned
+          {% endif %}
+        </td>
+        <td>
+          <a href="{% url 'update_event' event.id %}">Edit</a>
+          <a href="{% url 'delete_event' event.id %}">Delete</a>
+          <a href="{% url 'assign_event_vendor' event.id %}">Assign Vendor</a>
+        </td>
+      </tr>
+      {% endfor %}
+    </table>
+    <a href="{% url 'add_event' %}">Add New Event</a>
+  </div>
+</body>
+</html>

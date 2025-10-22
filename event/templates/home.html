@@ -1,0 +1,166 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Wedding Event Management System{% endblock %}</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    :root{--accent:#b76e79;--accent-dark:#914d58}
+    body{font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background:#faf9f9}
+    .hero{background-image: url('{% static "images/wedding-bg.jpg" %}'); background-size:cover; background-position:center; min-height:75vh; position:relative;}
+    .overlay{position:absolute;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.45)}
+    .hero-content{position:relative;z-index:2;color:#fff}
+    .btn-accent{background:var(--accent);color:#fff;border:0}
+    .btn-accent:hover{background:var(--accent-dark);}
+    .card{border:0; border-radius:1rem; box-shadow:0 4px 12px rgba(0,0,0,0.08)}
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="#">Wedding Event Management</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="{% url 'add_guest' %}">Guest</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'add_vendor' %}">Vendor</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'add_budget' %}">Budget</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'add_event' %}">Event schedule</a></li>
+
+        <a href="{% url 'logout' %}">Logout</a>
+
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero d-flex align-items-center justify-content-center text-center">
+  <div class="overlay"></div>
+  <div class="hero-content container">
+    <h1 class="display-4 fw-bold">Wedding Event Management System</h1>
+    <p class="lead">Simplify the planning, streamline coordination, and enhance guest experiences.</p>
+  </div>
+</section>
+
+<!-- ABOUT PROJECT -->
+<section id="about" class="py-5">
+  <div class="container text-center">
+    <h2 class="mb-4">About the Project</h2>
+    <p class="text-muted">The Wedding Event Management System is a mini project designed to simplify wedding planning and execution. It helps organizers manage guests, vendors, budgets, and schedules efficiently. With attendance tracking and RSVP management, it ensures accurate seating, catering, and vendor coordination. Built with Python and database management, it demonstrates key workflows of event management.</p>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<!-- <section id="features" class="py-5 bg-light">
+  <div class="container">
+    <h2 class="text-center mb-5">Key Features</h2>
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="card h-100 text-center p-3">
+          <div class="card-body">
+            <h5 class="card-title">Guest Management</h5>
+            <p class="card-text">Easily manage guest lists, invitations, and confirmations (RSVPs).</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card h-100 text-center p-3">
+          <div class="card-body">
+            <h5 class="card-title">Vendor Coordination</h5>
+            <p class="card-text">Track vendors, services, and schedules for smooth execution.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card h-100 text-center p-3">
+          <div class="card-body">
+            <h5 class="card-title">Attendance Tracking</h5>
+            <p class="card-text">Monitor real-time attendance and ensure resource optimization.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section> -->
+
+<!-- MODULES -->
+<!-- <section id="modules" class="py-5">
+  <div class="container">
+    <h2 class="text-center mb-5">System Modules</h2>
+    <div class="row g-4">
+      <div class="col-md-3">
+        <div class="card h-100 p-3">
+          <h6>Guests</h6>
+          <p class="small text-muted">Manage guest details, invitations, RSVPs, and seating arrangements.</p>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card h-100 p-3">
+          <h6>Vendors</h6>
+          <p class="small text-muted">Track vendor services, contracts, and payments.</p>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card h-100 p-3">
+          <h6>Budget</h6>
+          <p class="small text-muted">Plan and monitor wedding expenses with ease.</p>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card h-100 p-3">
+          <h6>Schedule</h6>
+          <p class="small text-muted">Create event schedules to ensure everything runs on time.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section> -->
+
+<!-- RSVP -->
+<!-- <section id="rsvp" class="py-5 bg-light">
+  <div class="container">
+    <h2 class="text-center mb-4">Guest RSVP</h2>
+    <form method="post" action="{% url 'RSVP' %}" class="row g-3 justify-content-center">
+      {% csrf_token %}
+      <div class="col-md-5">
+        <input type="text" name="name" class="form-control" placeholder="Full Name" required>
+      </div>
+      <div class="col-md-5">
+        <input type="email" name="email" class="form-control" placeholder="Email" required>
+      </div>
+      <div class="col-md-3">
+        <select name="attending" class="form-select" required>
+          <option value="">Attending?</option>
+          <option value="yes">Yes</option>
+          <option value="no">No</option>
+        </select>
+      </div>
+      <div class="col-md-2">
+        <input type="number" name="guests" class="form-control" placeholder="Guests" min="0">
+      </div>
+      <div class="col-md-2">
+        <button class="btn btn-accent w-100">Submit</button>
+      </div>
+    </form>
+  </div>
+</section> -->
+
+<footer id="contact" class="py-4 bg-dark text-white text-center">
+  <div class="container">
+    <p class="mb-1">Wedding Event Management System - Mini Project</p>
+    <small>Future enhancements: QR code check-in, mobile app, automated notifications.</small>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

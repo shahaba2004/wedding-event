@@ -1,0 +1,21 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Update Spent Amount</title>
+  <link rel="stylesheet" href="{% static 'spent.css' %}">
+</head>
+<body>
+  <div class="container">
+    <h2>Update Spent Amount</h2>
+    <form method="post">
+      {% csrf_token %}
+      <p>Category: <strong>{{ budget.category }}</strong></p>
+      <label>Spent Amount:</label>
+      <input type="number" name="spent_amount" value="{{ budget.spent_amount }}" step="0.01" required>
+      <button type="submit">Update</button>
+    </form>
+    <a href="{% url 'view_budget' %}">Back</a>
+  </div>
+</body>
+</html>

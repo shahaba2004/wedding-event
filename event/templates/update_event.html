@@ -1,0 +1,24 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Update Event</title>
+  <link rel="stylesheet" href="{% static 'update_event.css' %}">
+</head>
+<body>
+  <div class="container">
+    <h2>Update Event</h2>
+    <form method="post">
+      {% csrf_token %}
+      <input type="text" name="name" value="{{ event.title }}" required><br>
+      
+      <input type="datetime-local" name="date_time" 
+             value="{{ event.date_time|date:'Y-m-d\\TH:i' }}" required><br>
+      
+      <input type="text" name="location" value="{{ event.location }}" required><br>
+      <button type="submit">Update</button>
+    </form>
+    <a href="{% url 'view_event' %}">Back</a>
+  </div>
+</body>
+</html>

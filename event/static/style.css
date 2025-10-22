@@ -1,0 +1,28 @@
+ body {
+      background: url("{% static 'images/wedding-bg.jpg' %}") center/cover no-repeat;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.55);
+    }
+    .login-card {
+      position: relative;
+      z-index: 2;
+      background: #fff;
+      padding: 2rem;
+      border-radius: 1rem;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+      width: 100%;
+      max-width: 400px;
+    }
+    .btn-accent {
+      background:#b76e79; 
+      color:#fff; 
+      border:0;
+    }
+    .btn-accent:hover { background:#914d58; }

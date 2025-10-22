@@ -1,0 +1,37 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Budget Summary</title>
+  <link rel="stylesheet" href="{% static 'view_budget.css' %}">
+</head>
+<body>
+  <div class="container">
+    <h2>Budget Summary</h2>
+    <table border="1">
+      <tr>
+        <th>Category</th>
+        <th>Allocated</th>
+        <th>Spent</th>
+        <th>Remaining</th>
+        <th>Actions</th>
+      </tr>
+      {% for b in budgets %}
+      <tr>
+        <td>{{ b.category }}</td>
+        <td>{{ b.allocated_amount }}</td>
+        <td>{{ b.spent_amount }}</td>
+        <td>{{ b.remaining_amount }}</td>
+        <td>
+          <a href="{% url 'update_spent_amount' b.id %}">Edit</a> |
+          <a href="{% url 'delete_budget' b.id %}">Delete</a>
+        </td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="5">No budget categories yet.</td></tr>
+      {% endfor %}
+    </table>
+    <a href="{% url 'add_budget' %}">Add New Category</a>
+  </div>
+</body>
+</html>

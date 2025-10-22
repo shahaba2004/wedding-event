@@ -1,0 +1,22 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Add Budget Category</title>
+  <link rel="stylesheet" href="{% static 'budget.css' %}">
+</head>
+<body>
+  <div class="container">
+    <h2>Add Budget Category</h2>
+    <form method="post">
+      {% csrf_token %}
+      <label>Category:</label>
+      <input type="text" name="category" required>
+      <label>Allocated Amount:</label>
+      <input type="number" name="allocated_amount" step="0.01" required>
+      <button type="submit">Add</button>
+    </form>
+    <a href="{% url 'view_budget' %}">Back to Summary</a>
+  </div>
+</body>
+</html>

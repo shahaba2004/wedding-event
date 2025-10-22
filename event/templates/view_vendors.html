@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Vendors List</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f8f9fa;
+      padding: 20px;
+    }
+    h2 {
+      text-align: center;
+      color: #333;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    th, td {
+      padding: 12px;
+      text-align: left;
+      border-bottom: 1px solid #ddd;
+    }
+    th {
+      background-color: #007bff;
+      color: white;
+    }
+    tr:hover {
+      background-color: #f1f1f1;
+    }
+    a {
+      text-decoration: none;
+      color: #007bff;
+      margin-right: 10px;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+    .add-btn {
+      display: inline-block;
+      margin-top: 20px;
+      background-color: #28a745;
+      color: white;
+      padding: 10px 15px;
+      border-radius: 5px;
+      text-decoration: none;
+    }
+    .add-btn:hover {
+      background-color: #218838;
+    }
+  </style>
+</head>
+<body>
+  <h2>Vendor List</h2>
+
+  <table>
+    <tr>
+      <th>Name</th>
+      <th>Service Type</th>
+      <th>Contact</th>
+      <th>Cost</th>
+      <th>Assigned Event</th>
+      <th>Actions</th>
+    </tr>
+
+    {% for vendor in vendors %}
+    <tr>
+      <td>{{ vendor.name }}</td>
+      <td>{{ vendor.service_type }}</td>
+      <td>{{ vendor.contact }}</td>
+      <td>{{ vendor.cost }}</td>
+      <td>{% if vendor.event_assigned %}{{ vendor.event_assigned }}{% else %}<em>Not assigned</em>{% endif %}</td>
+      <td>
+        <a href="{% url 'update_vendor' vendor.id %}">Edit</a>
+        <a href="{% url 'delete_vendor' vendor.id %}">Delete</a>
+        <a href="{% url 'assign_vendor' vendor.id %}">Assign</a>
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
+
+  <a class="add-btn" href="{% url 'add_vendor' %}">Add New Vendor</a>
+</body>
+</html>

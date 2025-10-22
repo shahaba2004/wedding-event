@@ -1,0 +1,61 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guest List</title>
+  <link rel="stylesheet" href="{% static 'view_guest.css' %}">
+</head>
+<body>
+  <h2>Guest List</h2>
+
+  {% if messages %}
+  <div class="messages">
+      {% for message in messages %}
+          <div class="alert {{ message.tags }}">{{ message }}</div>
+      {% endfor %}
+  </div>
+  {% endif %}
+
+  <table border="1">
+    <tr>
+      <th>Name</th>
+      <th>Contact</th>
+      <th>Email</th>
+      <th>RSVP</th>
+      <th>Attendance</th>
+      <th>Actions</th>
+    </tr>
+    {% for guest in guests %}
+    <tr>
+      <td>{{ guest.name }}</td>
+      <td>{{ guest.contact }}</td>
+      <td>{{ guest.email }}</td>
+      <td>{{ guest.rsvp_status }}</td>
+      <td>{{ guest.attendance }}</td>
+      <td>
+        <a href="{% url 'update_guest' guest.id %}">Edit</a>
+        <a href="{% url 'delete_guest' guest.id %}">Delete</a>
+
+        <form method="post" action="{% url 'update_rsvp_status' guest.id %}" style="display:inline;">
+          {% csrf_token %}
+          <select name="rsvp_status" onchange="this.form.submit()">
+            <option value="Pending" {% if guest.rsvp_status == 'Pending' %}selected{% endif %}>Pending</option>
+            <option value="Confirmed" {% if guest.rsvp_status == 'Confirmed' %}selected{% endif %}>Confirmed</option>
+            <option value="Declined" {% if guest.rsvp_status == 'Declined' %}selected{% endif %}>Declined</option>
+          </select>
+        </form>
+
+        <form method="post" action="{% url 'mark_attendance' guest.id %}" style="display:inline;">
+          {% csrf_token %}
+          <button type="submit">Mark Present</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
+
+  <a href="{% url 'add_guest' %}">Add New Guest</a>
+</body>
+</html>

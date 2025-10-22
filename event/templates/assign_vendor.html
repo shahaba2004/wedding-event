@@ -1,0 +1,18 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Assign Vendor</title>
+  <link rel="stylesheet" href="{% static 'vendor.css' %}">
+</head>
+<body>
+  <h2>Assign Vendor to Event</h2>
+  <form method="post" >
+    {% csrf_token %}
+    <p>Vendor: <strong>{{ vendor.name }}</strong></p>
+    <input type="text" name="event_assigned" placeholder="Enter Event Name" required>
+    <button type="submit">Assign</button>
+  </form>
+  <a href="{% url 'view_vendors' %}">Back to List</a>
+</body>
+</html>

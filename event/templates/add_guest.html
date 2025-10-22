@@ -1,0 +1,43 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Guest</title>
+    <link rel="stylesheet" href="{% static 'add_guest.css' %}">
+</head>
+
+<body>
+    <div class="container">
+        <h2>Add Guest</h2>
+        <form method="post">
+            {% if messages %}
+            <div class="messages">
+                {% for message in messages %}
+                <p class="{{ message.tags }}">{{ message }}</p>
+                {% endfor %}
+            </div>
+            {% endif %}
+
+            {% csrf_token %}
+            <label>Name:</label>
+            <input type="text" name="name" required>
+
+            <label>Contact:</label>
+            <input type="text" name="contact" required>
+
+            <label>Email:</label>
+            <input type="email" name="email" required>
+
+            <button type="submit">Add Guest</button>
+        </form>
+
+        <a href="{% url 'add_guest' %}">← Back to Guest List</a>
+    </div>
+</body>
+
+</html>
+
+</html>

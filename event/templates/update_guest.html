@@ -1,0 +1,20 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Update Guest</title>
+  <link rel="stylesheet" href="{% static 'update_guest.css' %}">
+</head>
+<body>
+  <h2>Update Guest</h2>
+<form method="post">
+  {% csrf_token %}
+  <input type="text" name="name" value="{{ guest.name }}" required><br>
+  <input type="text" name="contact" value="{{ guest.contact }}" required><br>
+  <input type="email" name="email" value="{{ guest.email }}" required><br>
+  <button type="submit">Update</button>
+</form>
+</body>
+</html>
